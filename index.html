@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conversor de Fórmulas Lógicas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Conversor de Fórmulas Lógicas</h1>
+        <p>Digite uma fórmula em LaTeX e veja as conversões para diferentes formas normais:</p>
+        
+        <div class="input-section">
+            <input type="text" id="latexInput" placeholder="Ex: \\forall x (P(x) \\rightarrow Q(x))" />
+            <button onclick="convertFormula()">Converter</button>
+        </div>
+
+        <div class="results-container">
+            <div class="result-box">
+                <h3>Fórmula Original</h3>
+                <div id="originalFormula" class="formula-display"></div>
+            </div>
+
+            <div class="result-box">
+                <h3>Forma Normal Conjuntiva Prenex (CNF)</h3>
+                <div id="cnfSteps" class="steps"></div>
+                <div id="cnfResult" class="formula-display"></div>
+            </div>
+
+            <div class="result-box">
+                <h3>Forma Normal Disjuntiva Prenex (DNF)</h3>
+                <div id="dnfSteps" class="steps"></div>
+                <div id="dnfResult" class="formula-display"></div>
+            </div>
+
+            <div class="result-box">
+                <h3>Forma Clausal</h3>
+                <div id="clausalSteps" class="steps"></div>
+                <div id="clausalResult" class="formula-display"></div>
+            </div>
+
+            <div class="result-box">
+                <h3>Cláusula de Horn</h3>
+                <div id="hornSteps" class="steps"></div>
+                <div id="hornResult" class="formula-display"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="logic-converter.js"></script>
+</body>
+</html>

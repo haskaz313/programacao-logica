@@ -1,0 +1,217 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f6f7;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+h1 {
+    background: #fff;
+    color: #333;
+    text-align: center;
+    padding: 20px 30px;
+    margin: 0;
+    font-size: 2em;
+    font-weight: 500;
+    border-bottom: 1px solid #eee;
+}
+
+p {
+    text-align: center;
+    padding: 20px;
+    color: #666;
+    font-size: 1.1em;
+}
+
+.input-section {
+    padding: 30px;
+    text-align: center;
+    background: #f8f9fa;
+    border-bottom: 1px solid #eee;
+}
+
+#latexInput {
+    width: 100%;
+    max-width: 1000px;
+    padding: 15px 20px;
+    font-size: 17px;
+    border: 2px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#latexInput:focus {
+    border-color: #888;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+}
+
+button {
+    margin-left: 15px;
+    padding: 12px 22px;
+    font-size: 15px;
+    background: #2f6fdd;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #295fc0;
+}
+
+.results-container {
+    display: grid;
+    grid-template-columns: 1fr; /* uma coluna larga para evitar quebras */
+    gap: 20px;
+    padding: 30px;
+}
+
+.result-box {
+    background: #fff;
+    border: 2px solid #e9ecef;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    min-height: 200px;
+}
+
+.result-box:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    border-color: #dcdfe3;
+}
+
+.result-box h3 {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.3em;
+    font-weight: 600;
+    text-align: center;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.formula-display {
+    background: #f8f9fa;
+    padding: 20px 28px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 1.1em;
+    min-height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #e9ecef;
+    overflow-x: auto;          /* permitir rolagem horizontal */
+    white-space: nowrap;        /* não quebrar fórmulas no meio */
+    word-break: keep-all;
+    overflow-y: hidden;
+}
+
+.final-result {
+    background: #eaf8ec !important;
+    border-color: #cfead5 !important;
+    color: #1c5e2b !important;
+    font-weight: 600;
+    margin-top: 15px;
+}
+
+.steps {
+    margin-bottom: 15px;
+}
+
+.step {
+    background: #f2f4f7;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border-left: 4px solid #cfd7e6;
+    font-size: 0.95em;
+    line-height: 1.4;
+    overflow-x: auto;           /* rolagem horizontal nos passos */
+    white-space: nowrap;
+}
+
+.step-number {
+    font-weight: bold;
+    color: #4a4f55;
+    margin-right: 8px;
+}
+
+.empty-state {
+    color: #999;
+    font-style: italic;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .results-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+    
+    #latexInput {
+        width: 100%;
+        margin-bottom: 15px;
+    }
+    
+    button {
+        margin-left: 0;
+        width: 100%;
+    }
+    
+    h1 {
+        font-size: 2em;
+        padding: 20px;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-box {
+    animation: fadeIn 0.6s ease-out;
+}
+
+/* Destaque para fórmulas */
+.MathJax {
+    font-size: 1.2em !important;
+}
+
+/* garantir que a math dentro de passos não quebre */
+.step .MathJax {
+    white-space: nowrap;
+}
+
+/* Remover cores vibrantes por seção */
